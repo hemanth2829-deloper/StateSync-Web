@@ -1,0 +1,147 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #0b1020;
+  color: #f8fafc;
+}
+
+.app {
+  min-height: 100vh;
+}
+
+.navbar {
+  height: 75px;
+  padding: 0 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #111a2e;
+  border-bottom: 1px solid #26334d;
+}
+
+.navbar h2 {
+  font-size: 27px;
+}
+
+.navbar h2 span {
+  color: #818cf8;
+}
+
+.save-status {
+  color: #4ade80;
+  font-size: 14px;
+}
+
+.main {
+  width: 85%;
+  max-width: 1100px;
+  margin: 70px auto;
+}
+
+.welcome {
+  margin-bottom: 40px;
+}
+
+.tagline {
+  color: #818cf8;
+  font-size: 13px;
+  letter-spacing: 3px;
+  margin-bottom: 18px;
+}
+
+.welcome h1 {
+  font-size: 48px;
+  margin-bottom: 15px;
+}
+
+.welcome p:last-child {
+  color: #a8b3c7;
+  font-size: 17px;
+}
+
+.workspace {
+  background: #151f35;
+  border: 1px solid #293752;
+  border-radius: 14px;
+  padding: 25px;
+}
+
+.workspace-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  gap: 12px;
+}
+
+.workspace-header h2 {
+  font-size: 21px;
+}
+
+.workspace-header span {
+  color: #4ade80;
+  font-size: 13px;
+}
+
+textarea {
+  width: 100%;
+  min-height: 300px;
+  padding: 20px;
+  border: 1px solid #34435f;
+  border-radius: 10px;
+  background: #0b1020;
+  color: white;
+  font-size: 16px;
+  line-height: 1.7;
+  resize: vertical;
+  outline: none;
+}
+
+textarea:focus {
+  border-color: #818cf8;
+}
+
+textarea::placeholder {
+  color: #71809a;
+}
+
+.workspace-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 15px;
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.footer {
+  text-align: center;
+  color: #71809a;
+  margin-top: 35px;
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .main {
+    width: 90%;
+    margin: 45px auto;
+  }
+
+  .welcome h1 {
+    font-size: 35px;
+  }
+
+  .workspace-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .navbar {
+    padding: 0 5%;
+  }
+}

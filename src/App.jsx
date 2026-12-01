@@ -4,7 +4,6 @@ import Auth from './Auth';
 import './App.css';
 
 const API_URL = 'https://statesync-web-backend.onrender.com/api';
-
 function App() {
   const [user, setUser] = useState(() => {
     try {

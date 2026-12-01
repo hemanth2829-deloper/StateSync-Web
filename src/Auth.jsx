@@ -19,11 +19,17 @@ function Auth({ onLogin }) {
       const endpoint = isLogin ? 'login' : 'register';
 
       const response = await fetch(
-        `http://localhost:5000/api/${endpoint}`,
+        `https://statesync-web-backend.onrender.com/api/${endpoint}`,
         {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name, email, password })
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            name,
+            email,
+            password
+          })
         }
       );
 
@@ -34,9 +40,13 @@ function Auth({ onLogin }) {
       }
 
       localStorage.setItem('statesync_token', data.token);
-      localStorage.setItem('statesync_user', JSON.stringify(data.user));
+      localStorage.setItem(
+        'statesync_user',
+        JSON.stringify(data.user)
+      );
 
       onLogin(data.user);
+
     } catch (error) {
       setMessage(error.message);
     } finally {
@@ -79,18 +89,31 @@ function Auth({ onLogin }) {
           required
         />
 
-        {message && <div className="auth-message">{message}</div>}
+        {message && (
+          <div className="auth-message">
+            {message}
+          </div>
+        )}
 
         <button type="submit" disabled={loading}>
-          {loading ? 'Please wait...' : isLogin ? 'Login' : 'Register'}
+          {loading
+            ? 'Please wait...'
+            : isLogin
+              ? 'Login'
+              : 'Register'}
         </button>
 
         <p className="auth-switch">
-          {isLogin ? "Don't have an account?" : 'Already have an account?'}
-          <span onClick={() => {
-            setIsLogin(!isLogin);
-            setMessage('');
-          }}>
+          {isLogin
+            ? "Don't have an account?"
+            : 'Already have an account?'}
+
+          <span
+            onClick={() => {
+              setIsLogin(!isLogin);
+              setMessage('');
+            }}
+          >
             {isLogin ? ' Register' : ' Login'}
           </span>
         </p>

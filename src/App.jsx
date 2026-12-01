@@ -3,6 +3,8 @@ import { useEffect, useState } from 'react';
 import Auth from './Auth';
 import './App.css';
 
+const API_URL = 'https://statesync-web-backend.onrender.com/api';
+
 function App() {
   const [user, setUser] = useState(() => {
     try {
@@ -21,30 +23,45 @@ function App() {
 
   // Load the logged-in user's workspace
   useEffect(() => {
-    if (!user || !token) return;
+    if (!user || !token) {
+      setLoaded(false);
+      return;
+    }
+
+    let cancelled = false;
 
     setLoaded(false);
     setNote(localStorage.getItem(storageKey) || '');
     setStatus('Loading workspace...');
 
-    fetch('http://localhost:5000/api/workspace', {
+    fetch(`${API_URL}/workspace`, {
       headers: {
         Authorization: `Bearer ${token}`
       }
     })
       .then(response => {
-        if (!response.ok) throw new Error('Unable to load workspace');
+        if (!response.ok) {
+          throw new Error('Unable to load workspace');
+        }
         return response.json();
       })
       .then(data => {
+        if (cancelled) return;
+
         setNote(data.note || '');
         setLoaded(true);
         setStatus('Workspace loaded');
       })
       .catch(() => {
+        if (cancelled) return;
+
         setStatus('Offline - saved on this device');
         setLoaded(true);
       });
+
+    return () => {
+      cancelled = true;
+    };
   }, [user, token, storageKey]);
 
   // Automatically save the workspace
@@ -57,19 +74,18 @@ function App() {
       localStorage.setItem(storageKey, note);
 
       try {
-        const response = await fetch(
-          'http://localhost:5000/api/workspace',
-          {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              Authorization: `Bearer ${token}`
-            },
-            body: JSON.stringify({ note })
-          }
-        );
+        const response = await fetch(`${API_URL}/workspace`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`
+          },
+          body: JSON.stringify({ note })
+        });
 
-        if (!response.ok) throw new Error('Save failed');
+        if (!response.ok) {
+          throw new Error('Save failed');
+        }
 
         setStatus('All changes saved');
       } catch {
@@ -83,6 +99,7 @@ function App() {
   const handleLogout = () => {
     localStorage.removeItem('statesync_token');
     localStorage.removeItem('statesync_user');
+
     setUser(null);
     setNote('');
     setLoaded(false);
